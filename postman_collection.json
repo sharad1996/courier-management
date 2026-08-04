@@ -1,0 +1,58 @@
+{
+  "info": {
+    "name": "Courier Platform API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Unified API for courier integration platform"
+  },
+  "item": [
+    {
+      "name": "Create Order",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "http://localhost:4000/api/v1/orders", "protocol": "http", "host": ["localhost"], "port": "4000", "path": ["api", "v1", "orders"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"courier_partner\": \"mockcourier\",\n  \"order_id\": \"ORDER123\",\n  \"pickup\": {\n    \"name\": \"Warehouse\",\n    \"phone\": \"9999999999\",\n    \"address_line1\": \"12 Courier Way\",\n    \"city\": \"Delhi\",\n    \"state\": \"Delhi\",\n    \"pincode\": \"110001\"\n  },\n  \"delivery\": {\n    \"name\": \"Customer\",\n    \"phone\": \"8888888888\",\n    \"address_line1\": \"24 Recipient Lane\",\n    \"city\": \"Gurgaon\",\n    \"state\": \"Haryana\",\n    \"pincode\": \"122001\"\n  },\n  \"items\": [{ \"name\": \"Shoes\", \"quantity\": 1, \"price\": 999.99 }],\n  \"service\": \"standard\",\n  \"payment_mode\": \"prepaid\",\n  \"total_value\": 999.99\n}"
+        }
+      }
+    },
+    {
+      "name": "Track Order",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "http://localhost:4000/api/v1/orders/ORDER123/track?courier_partner=mockcourier", "protocol": "http", "host": ["localhost"], "port": "4000", "path": ["api", "v1", "orders", "ORDER123", "track"], "query": [{ "key": "courier_partner", "value": "mockcourier" }] }
+      }
+    },
+    {
+      "name": "Cancel Order",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "http://localhost:4000/api/v1/orders/ORDER123/cancel", "protocol": "http", "host": ["localhost"], "port": "4000", "path": ["api", "v1", "orders", "ORDER123", "cancel"] },
+        "body": { "mode": "raw", "raw": "{\n  \"courier_partner\": \"mockcourier\"\n}" }
+      }
+    },
+    {
+      "name": "Bulk Create Orders",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "http://localhost:4000/api/v1/orders/bulk", "protocol": "http", "host": ["localhost"], "port": "4000", "path": ["api", "v1", "orders", "bulk"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orders\": [\n    {\n      \"courier_partner\": \"mockcourier\",\n      \"order_id\": \"BULK1\",\n      \"pickup\": {\n        \"name\": \"Warehouse\",\n        \"phone\": \"9999999999\",\n        \"address_line1\": \"12 Courier Way\",\n        \"city\": \"Delhi\",\n        \"state\": \"Delhi\",\n        \"pincode\": \"110001\"\n      },\n      \"delivery\": {\n        \"name\": \"Customer\",\n        \"phone\": \"8888888888\",\n        \"address_line1\": \"24 Recipient Lane\",\n        \"city\": \"Gurgaon\",\n        \"state\": \"Haryana\",\n        \"pincode\": \"122001\"\n      },\n      \"items\": [{ \"name\": \"Shoes\", \"quantity\": 1, \"price\": 999.99 }],\n      \"service\": \"standard\",\n      \"payment_mode\": \"prepaid\",\n      \"total_value\": 999.99\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Bulk Job Status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "http://localhost:4000/api/v1/orders/bulk/{{batch_id}}", "protocol": "http", "host": ["localhost"], "port": "4000", "path": ["api", "v1", "orders", "bulk", "{{batch_id}}"] }
+      }
+    }
+  ]
+}
